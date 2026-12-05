@@ -24,7 +24,7 @@ async function syncOneCity(base44, city) {
     if ((ev.holiday || 'none') !== 'none') continue;
     const d = new Date(ev.date_start);
     if (d < pruneNow || d > pruneWindowEnd) {
-      try { await base44.asServiceRole.entities.Event.delete(ev.id); } catch (_) {}
+      try { await base44.asServiceRole.entities.Event.delete(ev.id); } catch (_) { /* already gone: the next sync retries */ }
     }
   }
 
