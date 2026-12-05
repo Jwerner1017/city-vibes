@@ -567,7 +567,7 @@ Deno.serve(async (req) => {
         try {
           await base44.asServiceRole.entities.Event.update(prev.id, patch);
           updated += 1;
-        } catch (_) {}
+        } catch (_) { /* skip this event; the next sync retries it */ }
         continue;
       }
 
@@ -588,7 +588,7 @@ Deno.serve(async (req) => {
         if (ev.featured) continue;
         const d = new Date(ev.date_end || ev.date_start);
         if (d < pruneNow) {
-          try { await base44.asServiceRole.entities.Event.delete(ev.id); } catch (_) {}
+          try { await base44.asServiceRole.entities.Event.delete(ev.id); } catch (_) { /* already gone: the next sync retries */ }
         }
       }
     } catch (pruneErr: any) {

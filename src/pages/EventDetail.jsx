@@ -39,7 +39,7 @@ export default function EventDetail() {
           going: userInteractions.some(i => i.type === "going"),
           saved: userInteractions.some(i => i.type === "saved"),
         });
-      } catch {}
+      } catch { /* signed out: no user or RSVP state */ }
       // Load organizer badges
       if (ev?.created_by_id) {
         try {
@@ -48,7 +48,7 @@ export default function EventDetail() {
             base44.entities.Event.filter({ created_by_id: ev.created_by_id }),
           ]);
           setOrganizerBadges(computeBadges({ donationCount: orgDonations.length, eventCount: orgEvents.length }));
-        } catch {}
+        } catch { /* badges are optional */ }
       }
     };
     load();
