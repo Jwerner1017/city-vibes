@@ -40,7 +40,7 @@ Deno.serve(async (req) => {
 
     const amountInCents = Math.round(amount * 100);
 
-    let sessionConfig: any = {
+    const sessionConfig: any = {
       payment_method_types: ['card'],
       metadata: {
         base44_app_id: Deno.env.get('BASE44_APP_ID') || '',

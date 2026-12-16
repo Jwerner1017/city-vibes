@@ -37,7 +37,7 @@ export default function Profile() {
         ]);
         setDonations(d);
         setMyEvents(evs);
-      } catch {}
+      } catch { /* show an empty list; loading still ends */ }
       setLoading(false);
     };
     load();

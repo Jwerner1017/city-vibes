@@ -36,10 +36,15 @@ the `.js`/`.jsx` one:
 - `postcss.config.js` (referenced uninstalled `autoprefixer`; Tailwind v4 uses `@tailwindcss/vite`)
 - `src/lib/constants.js`, `src/lib/utils.js` (missing exports / `window` at module scope)
 - `src/components/ui/*.jsx` (old shadcn variants; real ones are the `.tsx`)
+- `eslint.config.js` (imported uninstalled `eslint-plugin-react` and shadowed the real `eslint.config.mjs`, so `npm run lint` crashed)
+- `tailwind.config.js` (CommonJS, required uninstalled `tailwindcss-animate`; Tailwind v4 reads `src/styles.css`, which imports `tw-animate-css`)
 
-`src/pages/*.jsx` and several `src/components/*.jsx` are also dead scaffold code
-(not imported by the TanStack Router app). They fail `npm run typecheck` but do
-not affect `vite build` or the dev server.
+Most of `src/pages/*.jsx` and many `src/components/*.jsx` are dead scaffold code
+(not imported by the TanStack Router app). A few `.js`/`.jsx` files are live:
+`src/pages/OAuthConsent.jsx`, `src/components/{GoogleIcon,XIcon,PullToRefresh}.jsx`
+and `src/lib/authReturnTo.js`. `tsconfig.json` sets `checkJs: false`, so
+`npm run typecheck` checks the TypeScript app and only parses `.js`/`.jsx`;
+write new code as `.ts`/`.tsx`.
 
 ## Working Notes
 

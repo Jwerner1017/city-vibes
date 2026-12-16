@@ -1,6 +1,15 @@
 import type { ErrorComponentProps } from "@tanstack/react-router";
 import { TriangleAlert } from "lucide-react";
 
+/** Router 1.170.41+ types `error` as `unknown`; show its message when it has one. */
+function errorMessage(error: unknown): string {
+  if (typeof error === "object" && error !== null && "message" in error) {
+    const { message } = error as { message?: unknown };
+    if (typeof message === "string") return message;
+  }
+  return "";
+}
+
 export function AppErrorComponent({ error }: ErrorComponentProps) {
   return (
     <main
@@ -14,7 +23,7 @@ export function AppErrorComponent({ error }: ErrorComponentProps) {
       </span>
       <h1 className="text-lg font-semibold">Something went wrong</h1>
       <p className="max-w-md text-sm break-words text-zinc-500 dark:text-zinc-400">
-        {error.message || "An unexpected error occurred. Try reloading the page."}
+        {errorMessage(error) || "An unexpected error occurred. Try reloading the page."}
       </p>
     </main>
   );
